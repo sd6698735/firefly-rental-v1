@@ -1,0 +1,16 @@
+# Dependencies & Build
+node_modules/
+dist/
+.wrangler/
+
+# Local secrets & credentials (NEVER COMMIT)
+.env
+.env.*
+.secrets/
+*.token
+*.key
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+.vscode/

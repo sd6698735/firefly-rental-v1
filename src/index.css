@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: "Noto Sans SC", "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #F4F3EF;
+  --color-paper: #FFFFFF;
+  --color-ink: #111114;
+  --color-graphite: #5B5B66;
+  --color-firefly: #F5D000;
+  --color-firefly-deep: #E2BE00;
+  --color-line: #E3E1DA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F3EF;
+    color: #111114;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F4F3EF;
+    color: #111114;
+  }
+}
+
+/* 瑞士画册极细建筑结构网格（亮色清透质感） */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 20, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 20, 0.042) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* 暗房放映区微网格 */
+.bg-darkroom-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 精密画廊器材卡片微悬停质感 */
+.gear-card {
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease;
+}
+
+.gear-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -16px rgba(17, 17, 20, 0.14);
+}
+
+/* 隐藏横向滚动条但保持丝滑滚动（微信公众号移动端体验关键） */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 影棚挂布立体褶皱柔光层 */
+.backdrop-drape {
+  position: relative;
+  overflow: hidden;
+}
+.backdrop-drape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(255, 255, 255, 0.16) 18%,
+    rgba(0, 0, 0, 0.06) 36%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(0, 0, 0, 0.08) 76%,
+    rgba(255, 255, 255, 0.08) 90%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  pointer-events: none;
+}
+
+/* 慢速工业信息带 */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 正式协议 A4 白底黑字打印专用样式 */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
